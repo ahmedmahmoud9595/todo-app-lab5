@@ -1,0 +1,33 @@
+{
+  "todos": [
+    {
+      "title": "go to the GYM",
+      "description": "to stay fit",
+      "completed": false,
+      "createdAt": "2026-04-17T12:41:54.959Z",
+      "id": "-P0rWxzGPyw"
+    },
+    {
+      "title": "Drink Water",
+      "description": "to stay healthy",
+      "completed": false,
+      "createdAt": "2026-04-19T11:53:36.997Z",
+      "id": "Oul9iDnlah0"
+    },
+    {
+      "title": "Task 1",
+      "description": "task 1 description",
+      "completed": false,
+      "createdAt": "2026-04-19T13:46:04.039Z",
+      "id": "ZKeoq7tXssg"
+    },
+    {
+      "title": "Task 2",
+      "description": "task 2 description",
+      "completed": false,
+      "createdAt": "2026-04-19T13:46:47.926Z",
+      "id": "nl3lEW_EWcY"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

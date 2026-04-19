@@ -1,0 +1,101 @@
+<div class="min-h-screen bg-linear-to-br from-[#0f172a] via-[#111827] to-[#020617] py-10 px-4">
+  <div
+    class="max-w-xl mx-auto backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 shadow-2xl"
+  >
+    <div class="flex justify-between items-center mb-8">
+      <h2 class="text-2xl font-semibold text-white tracking-wide">📝 Tasks</h2>
+
+      <button
+        (click)="toggleMode()"
+        class="bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded-xl text-sm font-medium transition"
+      >
+        {{ isAddingMode ? '← Back' : '+ New' }}
+      </button>
+    </div>
+
+    <div *ngIf="isAddingMode; else listView" class="space-y-4">
+      <h3 class="text-white text-lg font-medium">Create Task</h3>
+
+      <form [formGroup]="taskForm" (ngSubmit)="submitTask()" class="space-y-4">
+        <div>
+          <input
+            type="text"
+            formControlName="title"
+            placeholder="Task title..."
+            class="w-full bg-white/10 text-white placeholder-gray-400 px-4 py-3 rounded-xl border border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+          <small
+            *ngIf="taskForm.get('title')?.invalid && taskForm.get('title')?.touched"
+            class="text-red-400"
+          >
+            Minimum 3 characters required
+          </small>
+        </div>
+
+        <div>
+          <textarea
+            formControlName="description"
+            placeholder="Task description..."
+            class="w-full bg-white/10 text-white placeholder-gray-400 px-4 py-3 rounded-xl border border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          [disabled]="taskForm.invalid"
+          class="w-full bg-indigo-500 hover:bg-indigo-600 text-white py-3 rounded-xl font-semibold transition disabled:bg-gray-600"
+        >
+          Save Task
+        </button>
+      </form>
+    </div>
+
+    <ng-template #listView>
+      <div class="mb-4">
+        <input
+          type="text"
+          placeholder="Search tasks..."
+          (input)="onSearch($event)"
+          class="w-full bg-white/10 text-white placeholder-gray-400 px-4 py-3 rounded-xl border border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        />
+      </div>
+
+      <div class="flex items-center gap-4 text-sm text-gray-300 mb-4">
+        <a
+          routerLink="/todos"
+          routerLinkActive="active"
+          class="flex flex-col p-3 rounded-lg backdrop-blur-lg bg-white/5 border border-white/10 duration-200 hover:shadow-xl hover:bg-white/10 hover:text-white transition-all"
+          >Active</a
+        >
+        <a
+          routerLink="/completed"
+          routerLinkActive="active"
+          class="flex flex-col p-3 rounded-lg backdrop-blur-lg bg-white/5 border border-white/10 duration-200 hover:shadow-xl hover:bg-white/10 hover:text-white transition-all"
+          >Completed</a
+        >
+      </div>
+
+      <div class="space-y-3">
+        <app-todo-list-item
+          *ngFor="let t of filteredTasks$ | async"
+          [taskName]="t"
+          [itemIndex]="t.id"
+          [isExpanded]="expandedTodoId === t.id"
+          (toggle)="toggleDescription(t.id)"
+          (deleteRequested)="deleteTaskFromList($event)"
+        />
+      </div>
+
+      <div
+        *ngIf="(filteredTasks$ | async)?.length === 0"
+        class="text-center py-12 text-gray-400 border border-dashed border-white/10 rounded-xl"
+      >
+        <ng-container *ngIf="router.url === '/completed'; else activeEmpty">
+          No completed tasks yet — finish something first
+        </ng-container>
+
+        <ng-template #activeEmpty> No tasks yet — start by adding one </ng-template>
+      </div>
+    </ng-template>
+  </div>
+</div>

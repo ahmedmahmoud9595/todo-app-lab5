@@ -1,0 +1,72 @@
+<nav class="sticky top-0 z-50 backdrop-blur-xl bg-white/5 border-b border-white/10 shadow-lg">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex justify-between items-center h-16">
+      <div class="text-xl font-semibold text-white tracking-wide">Todo App</div>
+
+      <div class="hidden md:flex items-center gap-6 text-gray-300 text-md font-semibold">
+        <a
+          routerLink="/todos"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="hover:text-white transition"
+          >Home</a
+        >
+        <a routerLink="/about" routerLinkActive="active" class="hover:text-white transition"
+          >About</a
+        >
+        <a routerLink="/services" routerLinkActive="active" class="hover:text-white transition"
+          >Services</a
+        >
+        <a routerLink="/contact" routerLinkActive="active" class="hover:text-white transition"
+          >Contact</a
+        >
+      </div>
+
+      <button
+        class="md:hidden text-2xl text-white hover:text-gray-300 transition"
+        (click)="toggleMenu()"
+      >
+        @if (!isOpen) {
+          <span>☰</span>
+        } @else {
+          <span>✕</span>
+        }
+      </button>
+    </div>
+  </div>
+
+  @if (isOpen) {
+    <div
+      class="md:hidden px-4 pb-4 space-y-2 bg-white/5 border-t border-white/10 backdrop-blur-xl text-md font-semibold"
+    >
+      <a
+        routerLink="/todos"
+        routerLinkActive="active"
+        class="block py-2 text-gray-300 hover:text-white transition"
+        (click)="closeMenu()"
+        >Home</a
+      >
+      <a
+        routerLink="/about"
+        routerLinkActive="active"
+        class="block py-2 text-gray-300 hover:text-white transition"
+        (click)="closeMenu()"
+        >About</a
+      >
+      <a
+        routerLink="/services"
+        routerLinkActive="active"
+        class="block py-2 text-gray-300 hover:text-white transition"
+        (click)="closeMenu()"
+        >Services</a
+      >
+      <a
+        routerLink="/contact"
+        routerLinkActive="active"
+        class="block py-2 text-gray-300 hover:text-white transition"
+        (click)="closeMenu()"
+        >Contact</a
+      >
+    </div>
+  }
+</nav>
